@@ -25,10 +25,8 @@ export const registerUser = async (req, res) => {
                 return res.status(400).json({ message: 'User already exists' });
             }
 
-            // An unverified account can recover by registering again with its email.
-            // Keep the original account and password, but send a fresh OTP.
             const otp = crypto.randomInt(100000, 1000000).toString();
-            existingUser.otp = await bcrypt.hash(otp, 10);
+            existingUser.otp = otp;
             existingUser.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
             await existingUser.save();
 
@@ -58,9 +56,7 @@ export const registerUser = async (req, res) => {
         if(newUser){
             const otp = crypto.randomInt(100000, 1000000).toString();
 
-            const hashedOTP = await bcrypt.hash(otp, 10);
-
-            newUser.otp = hashedOTP;
+            newUser.otp = otp;
             newUser.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
 
             await newUser.save();
@@ -194,12 +190,7 @@ export const verifyEmail = async (req, res) => {
             });
         }
 
-        const isOTPValid = await bcrypt.compare(
-            otp,
-            user.otp
-        );
-
-        if (!isOTPValid) {
+        if (otp !== user.otp) {
             return res.status(400).json({
                 message: 'Invalid OTP'
             });
@@ -257,11 +248,7 @@ export const resendOTP = async (req, res) => {
         // Generate new OTP
         const otp = crypto.randomInt(100000, 1000000).toString();
 
-        // Hash OTP
-        const hashedOTP = await bcrypt.hash(otp, 10);
-
-        // Update OTP and expiration
-        user.otp = hashedOTP;
+        user.otp = otp;
         user.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
 
         await user.save();
