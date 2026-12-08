@@ -16,6 +16,8 @@ app.use(cors({
     credentials: true
 }))
 
+connectDB();
+
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
@@ -34,6 +36,5 @@ app.get('/', (req, res) => {
 
 
 app.listen(PORT, () => {
-    connectDB();
     console.log(`Server is running on port: ${PORT}`);
 });
