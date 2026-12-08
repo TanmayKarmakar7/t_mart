@@ -1,6 +1,16 @@
 import Product from '../models/product.model.js';
 import cloudinary from '../config/cloudinary.js';
 
+const uploadToCloudinary = (buffer) =>
+    new Promise((resolve, reject) => {
+        cloudinary.uploader
+            .upload_stream((error, result) => {
+                if (error) reject(error);
+                else resolve(result);
+            })
+            .end(buffer);
+    });
+
 // Get all products
 export const getProducts = async (req, res) => {
     try {
@@ -53,7 +63,8 @@ export const createProduct = async (req, res) => {
         let image = null;
 
         if (req.file) {
-            const result = await cloudinary.uploader.upload(req.file.path)
+            // const result = await cloudinary.uploader.upload(req.file.path)
+            const result = await uploadToCloudinary(req.file.buffer);
             image = result.secure_url;
         }
 
@@ -102,7 +113,8 @@ export const updateProduct = async (req, res) => {
         if (numReviews !== undefined) product.numReviews = numReviews;
             
         if (req.file) {
-            const result = await cloudinary.uploader.upload(req.file.path);
+            // const result = await cloudinary.uploader.upload(req.file.path);
+            const result = await uploadToCloudinary(req.file.buffer);
             product.image = result.secure_url;
         }
             
