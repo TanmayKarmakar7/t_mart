@@ -38,6 +38,8 @@ const Login = () => {
             if (res.ok) {
                 login(data)
                 navigate('/')
+            } else if (res.status === 403 && data.message?.toLowerCase().includes('verify')) {
+                navigate(`/verify-email?email=${encodeURIComponent(email)}`)
             } else {
                 alert(data.message)
             }

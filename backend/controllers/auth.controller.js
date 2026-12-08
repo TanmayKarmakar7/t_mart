@@ -21,7 +21,30 @@ export const registerUser = async (req, res) => {
         const existingUser = await User.findOne({ email });
 
         if(existingUser) {
-            return res.status(400).json({ message: 'User already exists' });
+            if (existingUser.isVerified) {
+                return res.status(400).json({ message: 'User already exists' });
+            }
+
+            // An unverified account can recover by registering again with its email.
+            // Keep the original account and password, but send a fresh OTP.
+            const otp = crypto.randomInt(100000, 1000000).toString();
+            existingUser.otp = await bcrypt.hash(otp, 10);
+            existingUser.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
+            await existingUser.save();
+
+            await sendEmail(
+                existingUser.email,
+                'Verify your T-Mart account',
+                `Hello ${existingUser.name}!\n\nYour T-Mart verification OTP is: ${otp}\n\nThis OTP will expire in 5 minutes. Please do not share it with anyone.`
+            );
+
+            return res.status(200).json({
+                message: 'An account already exists but is not verified. A new verification code has been sent.',
+                _id: existingUser._id,
+                name: existingUser.name,
+                email: existingUser.email,
+                role: existingUser.role
+            });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10) 

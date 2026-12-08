@@ -6,7 +6,7 @@ const VerifyEmail = () => {
     const [searchParams] = useSearchParams()
     const [email, setEmail] = useState(searchParams.get('email') || '')
     const [otp, setOtp] = useState('')
-    const [message, setMessage] = useState('')
+    const [message, setMessage] = useState(searchParams.get('message') || '')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
     const navigate = useNavigate()
