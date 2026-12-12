@@ -15,3 +15,15 @@ The platform includes an admin dashboard for managing products, users, and order
 - **Deployment:** Vercel
 
 Built to demonstrate full-stack development skills, REST API integration, authentication, payment processing, and real-world e-commerce functionality.
+
+
+<img width="1902" height="1078" alt="image" src="https://github.com/user-attachments/assets/11567700-aa7b-4d58-ba3f-3c15949e664c" />
+
+
+<img width="1901" height="1078" alt="image" src="https://github.com/user-attachments/assets/3bb7d52d-ad73-464d-bde7-a6be158ac0b4" />
+
+
+<img width="1901" height="862" alt="image" src="https://github.com/user-attachments/assets/f519a078-cb15-41d2-a0ac-fab9ab906df1" />
+
+
+<img width="1900" height="866" alt="image" src="https://github.com/user-attachments/assets/24d19878-afbc-4a56-aa56-f0cdd3f43583" />
